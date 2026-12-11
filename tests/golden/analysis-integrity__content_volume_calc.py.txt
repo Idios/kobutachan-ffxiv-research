@@ -76,7 +76,7 @@ PvP大型更新                       1.10       1.50       1.48       0.46     
 6.x: 1パッチ=  9.50 ( 103.3%)
 7.x: 1パッチ=  9.50 ( 103.3%)
 
--> E:\projects\kobutachan-tools\worktrees\kobutachan-ffxiv-research\fiery-inlet\kobutachan-ffxiv-research\.agents\skills\analysis-integrity\data\ffxiv_content_generation_summary.csv
+-> <SKILL>/data/ffxiv_content_generation_summary.csv
 
 ========================================================================================
 x.1〜x.5 のみ（x.0 除外）— 運営パッチ1本の重さ

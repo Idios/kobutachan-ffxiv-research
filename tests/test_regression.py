@@ -54,6 +54,22 @@ def _run(skill: Path, name: str) -> tuple[int, str]:
     return r.returncode, r.stdout
 
 
+def _normalize(skill: Path, text: str) -> str:
+    """作業ツリーの場所で変わる絶対パスを、golden と比べられる形にそろえる。
+
+    content_volume_calc.py は保存先を絶対パスで出すため、golden を別の場所で
+    作ると一致しなくなる。数値などの出力は変えず、スキルのルート部分だけを
+    <SKILL> に置き換える（区切りは / にそろえる）。
+    """
+    root = skill.resolve()
+    for p in (str(root), root.as_posix()):
+        text = text.replace(p, "<SKILL>")
+    return "\n".join(
+        line.replace("\\", "/") if "<SKILL>" in line else line
+        for line in text.split("\n")
+    )
+
+
 ALL = [(s, n) for s, skill in SKILLS.items() for n in _scripts(skill)]
 
 
@@ -66,10 +82,10 @@ def test_script_output_is_stable(skill_name: str, script: str) -> None:
     skill = SKILLS[skill_name]
     golden_file = GOLDEN / f"{skill_name}__{script}.txt"
     rc, out = _run(skill, script)
-    content = f"returncode={rc}\n{out}"
+    content = f"returncode={rc}\n{_normalize(skill, out)}"
 
     if UPDATE:
-        golden_file.write_text(content, encoding="utf-8")
+        golden_file.write_text(content, encoding="utf-8", newline="\n")
         return
 
     assert golden_file.exists(), (
